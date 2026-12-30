@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="tryone_pink">#FFD6156C</color>
+    <color name="tryone_amber">#FFFFB020</color>
+    <color name="tryone_black">#FF111111</color>
+    <color name="tryone_white">#FFFFFFFF</color>
+    <color name="tryone_blush">#FFFFF1F6</color>
+</resources>

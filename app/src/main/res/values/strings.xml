@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">TryOne</string>
+    <string name="tryone_tagline">Tijaabi hal wax oo yar.</string>
+    <string name="nav_home">Hoy</string>
+    <string name="nav_results">Natiijo</string>
+    <string name="nav_settings">Dejinta</string>
+    <string name="btn_did_it">Waan sameeyay</string>
+    <string name="btn_not_today">Maanta ma samayn</string>
+    <string name="btn_continue">Sii wad</string>
+    <string name="btn_change">Beddel</string>
+    <string name="btn_stop">Jooji</string>
+    <string name="btn_start">Bilow</string>
+    <string name="btn_cancel">Ka noqo</string>
+    <string name="results_title">Natiijadaada</string>
+    <string name="settings_title">Dejinta</string>
+    <string name="create_habit_title">Dooro hal caado</string>
+    <string name="tomorrow_chance">Berri waa fursad kale.</string>
+</resources>

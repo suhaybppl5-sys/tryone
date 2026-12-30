@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TryOne — Soo dejiso Android APK</title>
+  <meta name="description" content="TryOne: Tijaabi hal caado oo yar markiiba. Download the official TryOne Android APK directly — offline, private, Somali & English." />
+  <meta name="theme-color" content="#D6156C" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Official TryOne Brand Guideline 2026 Palette */
+      --pink: #D6156C;
+      --pink-deep: #A50E52;
+      --amber: #FFB020;
+      --black: #111111;
+      --white: #FFFFFF;
+      --blush: #FFF1F6;
+      --canvas: #FAF8F9;
+      --muted: #665F63;
+      --border: #EFE5EA;
+      --radius-card: 20px;
+      --radius-pill: 999px;
+      --shadow-soft: 0 12px 32px rgba(17, 17, 17, 0.06);
+      --shadow-pink: 0 10px 24px rgba(214, 21, 108, 0.24);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--canvas);
+      color: var(--black);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(250, 248, 249, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    /* Official TryOne Wordmark with ON Toggle */
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      color: var(--black);
+      font-weight: 800;
+      font-size: 26px;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .brand-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      width: 44px;
+      height: 26px;
+      border-radius: var(--radius-pill);
+      background-color: var(--pink);
+      padding: 3px;
+      margin: 0 2px;
+      vertical-align: middle;
+    }
+
+    .brand-toggle-knob {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: var(--white);
+      display: block;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .lang-btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--blush);
+      color: var(--pink);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 40px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--amber);
+      color: var(--black); /* Brand rule: Amber always uses black text */
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 6vw, 50px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      max-width: 720px;
+      margin: 0 auto 16px;
+    }
+
+    .hero p.subtitle {
+      font-size: clamp(16px, 2.4vw, 18px);
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto 32px;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background-color: var(--pink);
+      color: var(--white);
+      text-decoration: none;
+      font-size: 17px;
+      font-weight: 700;
+      padding: 16px 34px;
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-pink);
+      transition: transform 0.16s ease, background-color 0.16s ease;
+      min-width: 260px;
+    }
+
+    .btn-download:hover {
+      background-color: var(--pink-deep);
+      transform: translateY(-1px);
+    }
+
+    .btn-download:active {
+      transform: translateY(0);
+    }
+
+    .btn-download svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 20px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .meta-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--pink);
+    }
+
+    /* Core Loop Card */
+    .loop-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 36px 0 24px;
+    }
+
+    .loop-card {
+      background: var(--blush);
+      border-radius: var(--radius-card);
+      padding: 20px 18px;
+      text-align: left;
+    }
+
+    .loop-step {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--pink);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .loop-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .loop-card p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    .section {
+      padding: 36px 0;
+    }
+
+    .section-title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .section-subtitle {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    /* Install Steps Card */
+    .install-card {
+      background: var(--white);
+      border-radius: var(--radius-card);
+      padding: 28px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border);
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .step-item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: var(--black);
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .step-item h3 {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .step-item p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .feature-card {
+      background: var(--white);
+      border-radius: var(--radius-card);
+      padding: 22px;
+      border: 1px solid var(--border);
+    }
+
+    .feature-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: var(--blush);
+      color: var(--pink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .feature-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .feature-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .feature-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      padding: 40px 0 48px;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      margin-top: 28px;
+    }
+
+    .footer-tagline {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--black);
+      margin-bottom: 6px;
+    }
+
+    .footer-note {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 760px) {
+      .loop-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .steps,
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 40px;
+      }
+
+      .install-card {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo" aria-label="TryOne">
+        Try<span class="brand-toggle" aria-hidden="true"><span class="brand-toggle-knob"></span></span>ne
+      </a>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" id="btn-so" onclick="setLang('so')">Soomaali</button>
+        <button type="button" class="lang-btn" id="btn-en" onclick="setLang('en')">English</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="badge" data-i18n="badge">v1.0.0 · Android 7.0+ · Offline</div>
+      <h1 data-i18n="heroTitle">Tijaabi hal caado oo yar markiiba.</h1>
+      <p class="subtitle" data-i18n="heroSubtitle">
+        TryOne waxay kaa caawisaa inaad noloshaada ku horumariso hal isbeddel oo yar — si fudud, qarsoodi ah, oo aan u baahnayn Play Store.
+      </p>
+
+      <div class="cta-group">
+        <!--
+          To serve your APK:
+          1) Place your built APK next to this file as "tryone-1.0.0.apk", OR
+          2) Update APK_DOWNLOAD_URL in the script at the bottom to your GitHub Releases link.
+        -->
+        <a id="download-link" href="tryone-1.0.0.apk" download class="btn-download">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12" />
+            <path d="m7 10 5 5 5-5" />
+            <path d="M5 21h14" />
+          </svg>
+          <span data-i18n="downloadBtn">Soo dejiso APK</span>
+        </a>
+        <div class="meta-row">
+          <span class="meta-item"><span class="meta-dot"></span><span data-i18n="metaDirect">Soodejin toos ah (APK)</span></span>
+          <span class="meta-item"><span class="meta-dot"></span><span data-i18n="metaOffline">100% Offline</span></span>
+          <span class="meta-item"><span class="meta-dot"></span><span data-i18n="metaLangs">Soomaali &amp; English</span></span>
+        </div>
+      </div>
+
+      <div class="loop-grid">
+        <div class="loop-card">
+          <span class="loop-step">1</span>
+          <h3 data-i18n="loop1Title">Dooro</h3>
+          <p data-i18n="loop1Desc">Hal caado oo yar</p>
+        </div>
+        <div class="loop-card">
+          <span class="loop-step">2</span>
+          <h3 data-i18n="loop2Title">Muddo</h3>
+          <p data-i18n="loop2Desc">7, 14 ama 30 maalmood</p>
+        </div>
+        <div class="loop-card">
+          <span class="loop-step">3</span>
+          <h3 data-i18n="loop3Title">Calaamadee</h3>
+          <p data-i18n="loop3Desc">Maalin kasta hal taabasho</p>
+        </div>
+        <div class="loop-card">
+          <span class="loop-step">4</span>
+          <h3 data-i18n="loop4Title">Go'aan</h3>
+          <p data-i18n="loop4Desc">Hayso, beddel ama jooji</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="install">
+      <h2 class="section-title" data-i18n="installTitle">Sida loo rakibo (Play Store la'aan)</h2>
+      <p class="section-subtitle" data-i18n="installSubtitle">Raac saddexdan tallaabo ee fudud taleefankaaga Android.</p>
+
+      <div class="install-card">
+        <div class="steps">
+          <div class="step-item">
+            <span class="step-num">1</span>
+            <h3 data-i18n="step1Title">Soo dejiso faylka APK</h3>
+            <p data-i18n="step1Desc">Taabo badhanka "Soo dejiso APK" ee sare oo sug inta uu ka dhammaanayo.</p>
+          </div>
+          <div class="step-item">
+            <span class="step-num">2</span>
+            <h3 data-i18n="step2Title">Oggolow rakibidda</h3>
+            <p data-i18n="step2Desc">Fur faylka. Haddii Android ku weydiiyo, u oggolow browser-kaaga inuu rakibo apps (Install unknown apps).</p>
+          </div>
+          <div class="step-item">
+            <span class="step-num">3</span>
+            <h3 data-i18n="step3Title">Rakib oo bilow</h3>
+            <p data-i18n="step3Desc">Taabo "Install", fur TryOne, ka dibna bilow tijaabadaada ugu horreysa.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <h2 class="section-title" data-i18n="featuresTitle">Waxyaabaha aad helayso</h2>
+      <p class="section-subtitle" data-i18n="featuresSubtitle">Naqshad nadiif ah oo loogu talagalay joogteyn aan cadaadis lahayn.</p>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="4" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+          </div>
+          <h3 data-i18n="feat1Title">4 qaab oo raad-raac</h3>
+          <p data-i18n="feat1Desc">Goobo, Jadwal, Waddo ama Tiirar — dooro qaabka kuu fudud.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+          </div>
+          <h3 data-i18n="feat2Title">Offline &amp; PIN Lock</h3>
+          <p data-i18n="feat2Desc">Xogtaadu waxay ku jirtaa taleefankaaga oo keliya, oo leh quful 4-lambar ah.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 8v8" />
+              <path d="M8 12h8" />
+            </svg>
+          </div>
+          <h3 data-i18n="feat3Title">Caadooyin adigu aad samaysato</h3>
+          <p data-i18n="feat3Desc">Ka dooro tijaabooyin diyaar ah ama ku dar caado kuu gaar ah daqiiqad gudaheed.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <p class="footer-tagline">Try one small thing. · Tijaabi hal wax oo yar.</p>
+    <p class="footer-note">TryOne v1.0.0 · Android APK</p>
+  </footer>
+
+  <script>
+    // Optional: Replace this path with your GitHub Release direct APK URL if hosting externally.
+    const APK_DOWNLOAD_URL = "tryone-1.0.0.apk";
+    document.getElementById("download-link").setAttribute("href", APK_DOWNLOAD_URL);
+
+    const copy = {
+      so: {
+        badge: "v1.0.0 · Android 7.0+ · Offline",
+        heroTitle: "Tijaabi hal caado oo yar markiiba.",
+        heroSubtitle: "TryOne waxay kaa caawisaa inaad noloshaada ku horumariso hal isbeddel oo yar — si fudud, qarsoodi ah, oo aan u baahnayn Play Store.",
+        downloadBtn: "Soo dejiso APK",
+        metaDirect: "Soodejin toos ah (APK)",
+        metaOffline: "100% Offline",
+        metaLangs: "Soomaali & English",
+        loop1Title: "Dooro",
+        loop1Desc: "Hal caado oo yar",
+        loop2Title: "Muddo",
+        loop2Desc: "7, 14 ama 30 maalmood",
+        loop3Title: "Calaamadee",
+        loop3Desc: "Maalin kasta hal taabasho",
+        loop4Title: "Go'aan",
+        loop4Desc: "Hayso, beddel ama jooji",
+        installTitle: "Sida loo rakibo (Play Store la'aan)",
+        installSubtitle: "Raac saddexdan tallaabo ee fudud taleefankaaga Android.",
+        step1Title: "Soo dejiso faylka APK",
+        step1Desc: "Taabo badhanka \"Soo dejiso APK\" ee sare oo sug inta uu ka dhammaanayo.",
+        step2Title: "Oggolow rakibidda",
+        step2Desc: "Fur faylka. Haddii Android ku weydiiyo, u oggolow browser-kaaga inuu rakibo apps (Install unknown apps).",
+        step3Title: "Rakib oo bilow",
+        step3Desc: "Taabo \"Install\", fur TryOne, ka dibna bilow tijaabadaada ugu horreysa.",
+        featuresTitle: "Waxyaabaha aad helayso",
+        featuresSubtitle: "Naqshad nadiif ah oo loogu talagalay joogteyn aan cadaadis lahayn.",
+        feat1Title: "4 qaab oo raad-raac",
+        feat1Desc: "Goobo, Jadwal, Waddo ama Tiirar — dooro qaabka kuu fudud.",
+        feat2Title: "Offline & PIN Lock",
+        feat2Desc: "Xogtaadu waxay ku jirtaa taleefankaaga oo keliya, oo leh quful 4-lambar ah.",
+        feat3Title: "Caadooyin adigu aad samaysato",
+        feat3Desc: "Ka dooro tijaabooyin diyaar ah ama ku dar caado kuu gaar ah daqiiqad gudaheed."
+      },
+      en: {
+        badge: "v1.0.0 · Android 7.0+ · Offline",
+        heroTitle: "Try one small habit at a time.",
+        heroSubtitle: "TryOne helps you improve your daily routine with one small experiment — simple, private, and ready to install without the Play Store.",
+        downloadBtn: "Download APK",
+        metaDirect: "Direct APK download",
+        metaOffline: "100% Offline",
+        metaLangs: "Somali & English",
+        loop1Title: "Choose",
+        loop1Desc: "One small habit",
+        loop2Title: "Duration",
+        loop2Desc: "7, 14 or 30 days",
+        loop3Title: "Check in",
+        loop3Desc: "One tap every day",
+        loop4Title: "Decide",
+        loop4Desc: "Keep, change or stop",
+        installTitle: "How to install (no Play Store)",
+        installSubtitle: "Follow three simple steps on your Android phone.",
+        step1Title: "Download the APK file",
+        step1Desc: "Tap the \"Download APK\" button above and wait for the download to finish.",
+        step2Title: "Allow installation",
+        step2Desc: "Open the file. If Android asks, allow your browser to install unknown apps.",
+        step3Title: "Install and start",
+        step3Desc: "Tap \"Install\", open TryOne, and start your first small experiment.",
+        featuresTitle: "What's included",
+        featuresSubtitle: "Clean design built for low-pressure consistency.",
+        feat1Title: "4 tracker styles",
+        feat1Desc: "Ring, Calendar, Path, or Bars — pick the view that motivates you.",
+        feat2Title: "Offline & PIN Lock",
+        feat2Desc: "All data stays privately on your device with optional 4-digit PIN lock.",
+        feat3Title: "Custom habits",
+        feat3Desc: "Pick from curated experiments or add your own custom habit in seconds."
+      }
+    };
+
+    function setLang(lang) {
+      const strings = copy[lang] || copy.so;
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (strings[key]) el.textContent = strings[key];
+      });
+      document.getElementById("btn-so").classList.toggle("active", lang === "so");
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+      document.title = lang === "so"
+        ? "TryOne — Soo dejiso Android APK"
+        : "TryOne — Download Android APK";
+    }
+  </script>
+</body>
+</html>
